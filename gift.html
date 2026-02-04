@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift for my beloved Hazel</title>
+<link rel="icon" type="image/png" href="download.gif">
+
+<!-- Google Font: Great Vibes -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<audio autoplay loop>
+    <source src="Chess-Type-Beat-Loop.mp3" type="audio/mpeg">
+</audio>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ffdde1,#fce4ec);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Great Vibes', cursive;
+    overflow:hidden;
+    padding:20px;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.4s;
+}
+
+.card{
+    background: rgba(255,255,255,0.9);
+    padding:40px 25px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 15px 25px rgba(255,105,180,0.3);
+    max-width:400px;
+    width:100%;
+    position:relative;
+    border:2px solid #ffb6c1;
+}
+
+h1, h2 {
+    font-family:'Great Vibes', cursive;
+    color:#ff4d6d;
+    margin:0;
+}
+
+h2{
+    color:#ff7f9c;
+    font-size:22px;
+    margin-bottom:22px;
+}
+
+#message{
+    margin-top:18px;
+    font-size:18px;
+    color:#ff4d6d;
+    min-height:26px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+button{
+    font-size:20px;
+    padding:14px 34px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 6px 15px rgba(255,105,180,0.4);
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+    border:2px solid #ff99aa;
+}
+
+#no{
+    background:#ffb6c1;
+    border:2px solid #ffb6c1;
+}
+
+audio {display:none;}
+
+#yesGif{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    display: none;
+    z-index: 9999;
+}
+.heart {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background-color: #ff4d6d;
+  transform: rotate(-45deg);
+  left: 50%;
+  top: 50%;
+  animation: fly 1.5s linear forwards;
+  z-index: 10000;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff4d6d;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: 10px;
+  top: 0;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(-45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--x)), calc(-50% - 150px)) scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div class="card">
+    <h1>My love</h1>
+    <h2>Will you be my valentine?</h2>
+
+    <div class="buttons">
+        <button id="yes">Yes ❤️</button>
+        <button id="no">No 💔</button>
+    </div>
+
+    <div id="message"></div>
+
+    <audio id="bgMusic" src="background.mp3" autoplay loop></audio>
+</div>
+
+<img id="yesGif" src="love,gif.gif" alt="gif"/>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+
+let noClicks = 0;
+
+noBtn.addEventListener("click", handleNo);
+yesBtn.addEventListener("click", showGif);
+
+function handleNo(){
+    noBtn.classList.add("shake");
+    setTimeout(() => {
+        noBtn.classList.remove("shake");
+    }, 400);
+
+    noClicks++;
+
+    const yesScale = 1 + noClicks * 0.15;
+    const noScale = 1 - noClicks * 0.15;
+
+    yesBtn.style.transform = `scale(${yesScale})`;
+    noBtn.style.transform = `scale(${noScale})`;
+
+    if (noClicks >= 5){
+        message.textContent = "Oh come on hoe, press Yes bruh";
+        noBtn.style.display = "none";
+    }
+}
+
+function showGif(){
+    message.textContent = "Awww I love you so much my love mwaaah ❤️❤️❤️";
+    document.getElementById("yesGif").style.display = "block";
+}
+function showGif(){
+    message.textContent = "Awww I love you so much my love mwaaah ❤️❤️❤️";
+    document.getElementById("yesGif").style.display = "block";
+    createHearts(10); 
+}
+
+function createHearts(num){
+    for(let i=0; i<num; i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.setProperty("--x", `${Math.random()*200-100}px`);
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1500); 
+    }
+}
+
+</script>
+</body>
+</html>
